@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import type { KnowledgeAnswer } from "@hardatlas/contracts";
 import { FormEvent, useCallback, useEffect, useRef, useState } from "react";
 
@@ -194,9 +195,9 @@ export function KnowledgeAnswerWorkbench({
                   <li key={evidence.id}>
                     <div className="evidence-number">{index + 1}</div>
                     <div>
-                      <a href={`/entry/${evidence.entity.slug}`}>
+                      <Link href={`/entry/${evidence.entity.slug}`}>
                         {evidence.entity.canonicalName} ↗
-                      </a>
+                      </Link>
                       <strong>{evidence.label}</strong>
                       <p>{evidence.text}</p>
                       <small>

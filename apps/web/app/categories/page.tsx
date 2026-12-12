@@ -1,4 +1,5 @@
 import type { TaxonomyNode } from "@hardatlas/contracts";
+import Link from "next/link";
 import { SiteHeader } from "../../components/site-header";
 import { localize } from "../../lib/catalog";
 import {
@@ -33,7 +34,7 @@ function TaxonomyBranch({
   );
   return (
     <div style={{ paddingInlineStart: `${depth * 12}px` }}>
-      <a
+      <Link
         aria-current={selectedId === node.id ? "page" : undefined}
         href={`/categories?space=${encodeURIComponent(
           node.spaceId,
@@ -41,7 +42,7 @@ function TaxonomyBranch({
       >
         <span>{localize(node.name, locale)}</span>
         <b>{node.entityCount.toLocaleString()}</b>
-      </a>
+      </Link>
       {children.map((child) => (
         <TaxonomyBranch
           depth={depth + 1}
@@ -165,7 +166,7 @@ export default async function CategoriesPage({
           <p>分类由版本化领域包动态扩展，可拥有多个父分类和等价路径。</p>
           <nav aria-label="知识领域" className="space-tabs">
             {spaces.map((space) => (
-              <a
+              <Link
                 aria-current={
                   selectedSpace?.id === space.id ? "page" : undefined
                 }
@@ -180,7 +181,7 @@ export default async function CategoriesPage({
                   }{" "}
                   个分类节点
                 </small>
-              </a>
+              </Link>
             ))}
           </nav>
         </header>
@@ -246,14 +247,14 @@ export default async function CategoriesPage({
                   <div className="taxonomy-relations">
                     <strong>父分类</strong>
                     {parents.map((parent) => (
-                      <a
+                      <Link
                         href={`/categories?space=${encodeURIComponent(
                           parent.spaceId,
                         )}&taxonomy=${encodeURIComponent(parent.id)}`}
                         key={parent.id}
                       >
                         {localize(parent.name, locale)}
-                      </a>
+                      </Link>
                     ))}
                   </div>
                 ) : null}
@@ -265,7 +266,7 @@ export default async function CategoriesPage({
                   {children.length ? (
                     <div className="taxonomy-card-grid">
                       {children.map((child) => (
-                        <a
+                        <Link
                           href={`/categories?space=${encodeURIComponent(
                             child.spaceId,
                           )}&taxonomy=${encodeURIComponent(child.id)}`}
@@ -276,7 +277,7 @@ export default async function CategoriesPage({
                             {child.childCount} 个子分类 ·{" "}
                             {child.entityCount.toLocaleString()} 个条目
                           </span>
-                        </a>
+                        </Link>
                       ))}
                     </div>
                   ) : (
@@ -286,12 +287,12 @@ export default async function CategoriesPage({
                 <section className="taxonomy-entries">
                   <div>
                     <h3>代表条目</h3>
-                    <a href={searchHref}>查看该分类全部条目 →</a>
+                    <Link href={searchHref}>查看该分类全部条目 →</Link>
                   </div>
                   {relatedEntities.length ? (
                     <div className="taxonomy-entry-grid">
                       {relatedEntities.map((entity) => (
-                        <a
+                        <Link
                           href={`/entry/${entity.ref.slug}`}
                           key={entity.ref.id}
                         >
@@ -302,7 +303,7 @@ export default async function CategoriesPage({
                               {entity.aliases[0]?.value ?? entity.ref.typeId}
                             </small>
                           </span>
-                        </a>
+                        </Link>
                       ))}
                     </div>
                   ) : (
@@ -317,7 +318,7 @@ export default async function CategoriesPage({
                       className="search-pagination"
                     >
                       {hasPrevPage ? (
-                        <a href={pageHref(entryPage - 1)}>← 上一页</a>
+                        <Link href={pageHref(entryPage - 1)}>← 上一页</Link>
                       ) : (
                         <span />
                       )}
@@ -328,7 +329,7 @@ export default async function CategoriesPage({
                         {relatedCount.toLocaleString()} 条
                       </span>
                       {hasNextPage ? (
-                        <a href={pageHref(entryPage + 1)}>下一页 →</a>
+                        <Link href={pageHref(entryPage + 1)}>下一页 →</Link>
                       ) : (
                         <span />
                       )}

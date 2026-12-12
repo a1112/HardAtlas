@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { adminFetch } from "../lib/auth-fetch";
 
@@ -185,7 +186,7 @@ export function ProposalReview({ proposalId }: { proposalId: string }) {
       <main className="review-page">
         <header className="review-header">
           <div>
-            <a href="/">← 返回运行中心</a>
+            <Link href="/">← 返回运行中心</Link>
             <p>GOVERNED PROPOSAL</p>
             <h1>正在载入提案</h1>
             <span>{proposalId}</span>
@@ -215,7 +216,7 @@ export function ProposalReview({ proposalId }: { proposalId: string }) {
     <main className="review-page">
       <header className="review-header">
         <div>
-          <a href="/">← 返回运行中心</a>
+          <Link href="/">← 返回运行中心</Link>
           <p>GOVERNED PROPOSAL</p>
           <h1>{proposalTitle(state.proposal)}</h1>
           <span>

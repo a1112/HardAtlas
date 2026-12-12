@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { SiteHeader } from "../../components/site-header";
 import { localize } from "../../lib/catalog";
 import {
@@ -105,7 +106,7 @@ export default async function SearchPage({
     <main>
       <SiteHeader />
       <section className="search-page">
-        <form action="/search" className="results-search">
+        <form action="./" className="results-search">
           <span aria-hidden="true">⌕</span>
           <input
             aria-label="搜索百科"
@@ -125,7 +126,7 @@ export default async function SearchPage({
           <button type="submit">搜索</button>
         </form>
         <div className="results-layout">
-          <form action="/search" className="filter-panel">
+          <form action="./" className="filter-panel">
             <input name="q" type="hidden" value={query} />
             <p className="eyebrow">DISCOVERY FILTERS</p>
             <h2>筛选结果</h2>
@@ -205,12 +206,12 @@ export default async function SearchPage({
               </select>
             </label>
             <button type="submit">应用筛选</button>
-            <a
+            <Link
               className="filter-reset"
               href={`/search?q=${encodeURIComponent(query)}`}
             >
               清除筛选
-            </a>
+            </Link>
             <div className="published-only-note">
               <b>✓ 公开索引</b>
               <span>仅包含已发布、具有固定修订版本的条目。</span>
@@ -219,7 +220,7 @@ export default async function SearchPage({
               <strong>当前结果分布</strong>
               {results.facets.taxonomyNodes.length ? (
                 results.facets.taxonomyNodes.slice(0, 8).map((facet) => (
-                  <a
+                  <Link
                     href={hrefForPage(
                       {
                         ...params,
@@ -231,7 +232,7 @@ export default async function SearchPage({
                     key={facet.value}
                   >
                     {facet.label} · {facet.count.toLocaleString()}
-                  </a>
+                  </Link>
                 ))
               ) : (
                 <span>当前筛选没有分类分布。</span>
@@ -252,12 +253,12 @@ export default async function SearchPage({
               <div className="empty-results">
                 <h2>没有找到可靠匹配</h2>
                 <p>尝试使用别名、学名、型号，或移除筛选条件。</p>
-                <a href="/categories">转到分类体系 →</a>
+                <Link href="/categories">转到分类体系 →</Link>
               </div>
             ) : (
               <div className="result-list">
                 {results.items.map(({ entity, matchedField, matchedText }) => (
-                  <a href={`/entry/${entity.ref.slug}`} key={entity.ref.id}>
+                  <Link href={`/entry/${entity.ref.slug}`} key={entity.ref.id}>
                     <div className="result-mark">
                       {entity.ref.canonicalName.slice(0, 1)}
                     </div>
@@ -277,14 +278,14 @@ export default async function SearchPage({
                       </small>
                     </div>
                     <b>查看条目 →</b>
-                  </a>
+                  </Link>
                 ))}
               </div>
             )}
             {results.total > pageSize ? (
               <nav aria-label="搜索结果分页" className="search-pagination">
                 {page > 1 ? (
-                  <a href={hrefForPage(params, page - 1)}>← 上一页</a>
+                  <Link href={hrefForPage(params, page - 1)}>← 上一页</Link>
                 ) : (
                   <span />
                 )}
@@ -292,7 +293,7 @@ export default async function SearchPage({
                   {page} / {totalPages}
                 </span>
                 {page < totalPages ? (
-                  <a href={hrefForPage(params, page + 1)}>下一页 →</a>
+                  <Link href={hrefForPage(params, page + 1)}>下一页 →</Link>
                 ) : (
                   <span />
                 )}

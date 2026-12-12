@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { SiteHeader } from "../components/site-header";
 import { localize } from "../lib/catalog";
 import {
@@ -67,7 +68,7 @@ export default async function HomePage() {
         <p className="hero-copy">
           一个持续生长、来源透明、由专家与智能 Agent 共同维护的专业百科全书。
         </p>
-        <form action="/search" className="global-search">
+        <form action="./search/" className="global-search">
           <span aria-hidden="true">⌕</span>
           <input
             aria-label="搜索百科"
@@ -76,15 +77,15 @@ export default async function HomePage() {
           />
           <kbd>⌘ K</kbd>
           <button type="submit">搜索</button>
-          <button className="ask-submit" formAction="/ask" type="submit">
+          <button className="ask-submit" formAction="./ask/" type="submit">
             提问
           </button>
         </form>
         <div className="search-hints">
           <span>试试：</span>
-          <a href="/ask?q=雪豹生活在什么环境">雪豹的栖息地</a>
-          <a href="/ask?q=银杏为什么被称为活化石">银杏为什么被称为活化石</a>
-          <a href="/ask?q=海洋为什么会有分层？">海洋为什么会有分层？</a>
+          <Link href="/ask?q=雪豹生活在什么环境">雪豹的栖息地</Link>
+          <Link href="/ask?q=银杏为什么被称为活化石">银杏为什么被称为活化石</Link>
+          <Link href="/ask?q=海洋为什么会有分层？">海洋为什么会有分层？</Link>
         </div>
       </section>
 
@@ -94,15 +95,15 @@ export default async function HomePage() {
             <p className="eyebrow">KNOWLEDGE DOMAINS</p>
             <h2>按知识领域探索</h2>
           </div>
-          <a className="all-link" href="/categories">
+          <Link className="all-link" href="/categories">
             查看完整分类体系 →
-          </a>
+          </Link>
         </div>
         <div className="space-grid">
           {spaces.map((space, index) => {
             const count = spaceCounts.get(space.id) ?? 0;
             return (
-              <a
+              <Link
                 className={`space-card ${accents[index % accents.length]}`}
                 href={`/categories?space=${encodeURIComponent(space.id)}`}
                 key={space.id}
@@ -116,7 +117,7 @@ export default async function HomePage() {
                   <span>{count.toLocaleString()} 条目</span>
                 </div>
                 <b aria-hidden="true">→</b>
-              </a>
+              </Link>
             );
           })}
         </div>
@@ -128,9 +129,9 @@ export default async function HomePage() {
             <p className="eyebrow">ENCYCLOPEDIA OPERATIONS</p>
             <h2>知识运营健康度</h2>
           </div>
-          <a className="all-link" href="/categories">
+          <Link className="all-link" href="/categories">
             继续扩展分类 →
-          </a>
+          </Link>
         </div>
         <div className="pulse-grid">
           <article>
@@ -166,13 +167,13 @@ export default async function HomePage() {
           {publishedSpaces.map((space) => {
             const count = spaceCounts.get(space.id) ?? 0;
             return (
-              <a
+              <Link
                 href={`/categories?space=${encodeURIComponent(space.id)}`}
                 key={space.id}
               >
                 <strong>{localize(space.name, locale)}</strong>
                 <span>{count} 条目</span>
-              </a>
+              </Link>
             );
           })}
         </div>
@@ -191,7 +192,7 @@ export default async function HomePage() {
         </div>
         <div className="entry-list">
           {discovery.items.slice(0, 3).map(({ entity }, index) => (
-            <a
+            <Link
               className="featured-entry"
               href={`/entry/${entity.ref.slug}`}
               key={entity.ref.id}
@@ -208,7 +209,7 @@ export default async function HomePage() {
                 ✓ {entity.citations.length} 个可靠来源
               </span>
               <b aria-hidden="true">↗</b>
-            </a>
+            </Link>
           ))}
           {discovery.total === 0 ? (
             <p className="empty-results">尚未有公开条目可展示。</p>

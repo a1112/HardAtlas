@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { FormEvent, useCallback, useEffect, useMemo, useState } from "react";
 import { adminFetch } from "../lib/auth-fetch";
 
@@ -589,7 +590,7 @@ export function DomainPackBuilder() {
     <main className="domain-pack-page">
       <header className="domain-pack-header">
         <div>
-          <a href="/schema">← 返回 Schema 中心</a>
+          <Link href="/schema">← 返回 Schema 中心</Link>
           <p>DYNAMIC DOMAIN CONSTRUCTOR</p>
           <h1>Domain Pack 构造器</h1>
           <span>
@@ -1157,10 +1158,10 @@ export function DomainPackBuilder() {
                 {pack.qualityProfiles.length} 质量档案
               </span>
               <small>创建者 {pack.createdBy}</small>
-              <a href={`/proposals/${encodeURIComponent(pack.proposalId)}`}>
+              <Link href={`/proposals/${encodeURIComponent(pack.proposalId)}`}>
                 提案 {pack.proposalId} ·{" "}
                 {proposalStatuses[pack.proposalId] ?? "同步中"}
-              </a>
+              </Link>
               <button
                 className="secondary"
                 disabled={busy}

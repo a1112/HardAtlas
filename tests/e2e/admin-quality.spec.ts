@@ -1,7 +1,9 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
-const adminUrl = process.env.HARDATLAS_E2E_ADMIN_URL ?? "http://127.0.0.1:3001";
+import { adminBackendPath, adminUrl, isAdminApiRequest } from "./urls";
+
+test.use({ baseURL: adminUrl.href });
 
 test("quality workbench discovers explainable agent-ready gaps through the Admin BFF", async ({
   page,
@@ -13,7 +15,7 @@ test("quality workbench discovers explainable agent-ready gaps through the Admin
     }
   });
 
-  await page.goto(`${adminUrl}/quality`);
+  await page.goto("quality/");
   await expect(
     page.getByRole("heading", { name: "知识质量维护中心" }),
   ).toBeVisible();
@@ -21,7 +23,8 @@ test("quality workbench discovers explainable agent-ready gaps through the Admin
   const [scanResponse] = await Promise.all([
     page.waitForResponse(
       (response) =>
-        response.url().endsWith("/api/backend/api/v1/quality/scans") &&
+        new URL(response.url()).pathname.replace(/\/$/, "") ===
+          `${adminBackendPath}api/v1/quality/scans` &&
         response.request().method() === "POST" &&
         response.ok(),
     ),
@@ -88,17 +91,8 @@ test("quality workbench discovers explainable agent-ready gaps through the Admin
   expect(browserApiRequests.length).toBeGreaterThan(0);
   expect(
     browserApiRequests.some((url) =>
-      new URL(url).pathname.startsWith("/api/backend/api/v1/"),
+      new URL(url).pathname.startsWith(adminBackendPath),
     ),
   ).toBeTruthy();
-  expect(
-    browserApiRequests.every((url) => {
-      const parsed = new URL(url);
-      return (
-        parsed.origin === adminUrl &&
-        (parsed.pathname.startsWith("/api/backend/api/v1/") ||
-          parsed.pathname.startsWith("/api/auth/"))
-      );
-    }),
-  ).toBeTruthy();
+  expect(browserApiRequests.every(isAdminApiRequest)).toBeTruthy();
 });

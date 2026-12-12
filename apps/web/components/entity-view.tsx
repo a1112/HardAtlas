@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type {
   KnowledgeEntity,
   RelationshipTraversalItem,
@@ -181,9 +182,9 @@ function RelationshipBlock({
             <div key={item.relationship.id}>
               <dt>{relationshipLabel(item, locale)}</dt>
               <dd>
-                <a href={`/entry/${item.neighbor.slug}`}>
+                <Link href={`/entry/${item.neighbor.slug}`}>
                   {item.neighbor.canonicalName}
-                </a>
+                </Link>
               </dd>
               <small>
                 {item.direction === "outgoing" ? "正向" : "反向"} · 可信度{" "}
@@ -195,12 +196,12 @@ function RelationshipBlock({
       ) : (
         <p>该版本尚未发布经过审核的关联关系。</p>
       )}
-      <a
+      <Link
         className="relationship-explorer-link"
         href={`/relations/${entity.ref.slug}`}
       >
         打开关系浏览器 →
-      </a>
+      </Link>
     </section>
   );
 }

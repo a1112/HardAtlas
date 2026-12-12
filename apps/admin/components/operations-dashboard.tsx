@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { adminFetch } from "../lib/auth-fetch";
 import { AuthSessionControl } from "./auth-session-control";
@@ -148,19 +149,19 @@ export function OperationsDashboard() {
         <p className="workspace-label">知识生产系统</p>
         <nav>
           <a className="active">运行概览</a>
-          <a href="/graphs/knowledge-maintenance">Agent 编排</a>
-          <a href="/reviews">
+          <Link href="/graphs/knowledge-maintenance">Agent 编排</Link>
+          <Link href="/reviews">
             变更提案
             {(summary?.reviewQueueCount ?? 0) > 0 && (
               <b>{summary?.reviewQueueCount}</b>
             )}
-          </a>
-          <a href="/entries">条目工作室</a>
-          <a href="/quality">质量维护</a>
-          <a href="/schema">Schema 中心</a>
-          <a href="/sources">来源与许可</a>
-          <a href="/releases">发布与回滚</a>
-          <a href="/audit">审计日志</a>
+          </Link>
+          <Link href="/entries">条目工作室</Link>
+          <Link href="/quality">质量维护</Link>
+          <Link href="/schema">Schema 中心</Link>
+          <Link href="/sources">来源与许可</Link>
+          <Link href="/releases">发布与回滚</Link>
+          <Link href="/audit">审计日志</Link>
         </nav>
         <div className="environment">
           <i /> 持久化状态 · 写入受控
@@ -179,9 +180,9 @@ export function OperationsDashboard() {
             <button className="secondary">
               数据版本 {summary?.dataVersion ?? "同步中"}
             </button>
-            <a className="auth-login" href="/graphs/knowledge-maintenance">
+            <Link className="auth-login" href="/graphs/knowledge-maintenance">
               创建维护任务
-            </a>
+            </Link>
           </div>
         </header>
 
@@ -223,7 +224,7 @@ export function OperationsDashboard() {
               <p>VERSIONED AGENT REGISTRY</p>
               <h2>Agent 维护流水线</h2>
             </div>
-            <a href="/graphs/knowledge-maintenance">打开图控制台 →</a>
+            <Link href="/graphs/knowledge-maintenance">打开图控制台 →</Link>
           </div>
           <div className="pipeline-grid">
             {summary?.agents.map((agent, index) => (
@@ -251,9 +252,9 @@ export function OperationsDashboard() {
                 <p>LIVE REVIEW QUEUE</p>
                 <h2>最近治理提案</h2>
               </div>
-              <a href="/reviews">
+              <Link href="/reviews">
                 {summary?.proposals.length ?? 0} 项 · 打开审核队列 →
-              </a>
+              </Link>
             </div>
             <div className="proposal-table">
               {summary?.proposals.length === 0 && (
@@ -275,12 +276,12 @@ export function OperationsDashboard() {
                     </span>
                   </div>
                   <b>{proposal.risk}</b>
-                  <a
+                  <Link
                     aria-label={`查看 ${proposal.id}`}
                     href={`/proposals/${encodeURIComponent(proposal.id)}`}
                   >
                     →
-                  </a>
+                  </Link>
                 </article>
               ))}
             </div>
@@ -336,9 +337,9 @@ export function OperationsDashboard() {
                 : "等待创建发布"}
             </button>
             <small>回滚目标：{release?.previousReleaseId ?? "尚未建立"}</small>
-            <a className="release-workbench-link" href="/releases">
+            <Link className="release-workbench-link" href="/releases">
               打开发布工作台 →
-            </a>
+            </Link>
           </aside>
         </div>
       </section>

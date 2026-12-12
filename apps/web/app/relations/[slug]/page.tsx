@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { RelationshipTraversalItem } from "@hardatlas/contracts";
 import { SiteHeader } from "../../../components/site-header";
@@ -34,9 +35,9 @@ export default async function RelationshipExplorerPage({
       <SiteHeader />
       <article className="relation-explorer">
         <nav className="breadcrumbs" aria-label="面包屑">
-          <a href="/">首页</a>
+          <Link href="/">首页</Link>
           <span>/</span>
-          <a href={`/entry/${entity.ref.slug}`}>{entityName}</a>
+          <Link href={`/entry/${entity.ref.slug}`}>{entityName}</Link>
           <span>/</span>
           <span>关系浏览器</span>
         </nav>
@@ -71,10 +72,10 @@ export default async function RelationshipExplorerPage({
                       {(item.relationship.confidence * 100).toFixed(0)}%
                     </small>
                   </div>
-                  <a href={`/entry/${item.neighbor.slug}`}>
+                  <Link href={`/entry/${item.neighbor.slug}`}>
                     <strong>{item.neighbor.canonicalName}</strong>
                     <span>{item.neighbor.typeId}</span>
-                  </a>
+                  </Link>
                   <code>{item.relationshipType.schemaVersion}</code>
                 </article>
               ))

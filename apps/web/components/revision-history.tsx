@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { EntityRevisionSummary } from "../lib/data-source";
 
 export function RevisionHistory({
@@ -25,7 +26,7 @@ export function RevisionHistory({
         {revisions.map(({ revision, current }) => {
           const selected = revision.revisionId === selectedRevisionId;
           return (
-            <a
+            <Link
               aria-current={selected ? "page" : undefined}
               href={
                 current
@@ -44,7 +45,7 @@ export function RevisionHistory({
               <time dateTime={revision.createdAt}>
                 {revision.createdAt.slice(0, 10)}
               </time>
-            </a>
+            </Link>
           );
         })}
       </div>

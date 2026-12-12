@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { adminFetch } from "../lib/auth-fetch";
 
@@ -69,7 +70,7 @@ export function AuditLog() {
     <main className="audit-page">
       <header className="audit-header">
         <div>
-          <a href="/">← 返回运行中心</a>
+          <Link href="/">← 返回运行中心</Link>
           <p>IDENTITY & IMMUTABLE AUDIT</p>
           <h1>身份与审计日志</h1>
           <span>OIDC 主体、角色授权、请求标识和哈希链共同记录受控操作</span>

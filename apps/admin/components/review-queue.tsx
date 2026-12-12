@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { FormEvent, useCallback, useEffect, useMemo, useState } from "react";
 import { adminFetch } from "../lib/auth-fetch";
 
@@ -417,7 +418,7 @@ export function ReviewQueue() {
     <main className="review-queue-page">
       <header className="review-queue-header">
         <div>
-          <a href="/">← 返回运行中心</a>
+          <Link href="/">← 返回运行中心</Link>
           <p>CONFLICT-AWARE REVIEW QUEUE</p>
           <h1>提案审核队列</h1>
           <span>大量 Agent 共享同一套路径冲突、证据与人工审批边界</span>
@@ -533,9 +534,9 @@ export function ReviewQueue() {
                   type="checkbox"
                 />
                 <div>
-                  <a href={`/proposals/${encodeURIComponent(proposal.id)}`}>
+                  <Link href={`/proposals/${encodeURIComponent(proposal.id)}`}>
                     {proposal.id}
-                  </a>
+                  </Link>
                   <strong>
                     {proposal.entityId ?? "全局 Schema"} ·{" "}
                     {proposal.proposalType}

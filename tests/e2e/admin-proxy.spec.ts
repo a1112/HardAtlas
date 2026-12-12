@@ -1,28 +1,33 @@
 import { expect, test } from "@playwright/test";
+import { adminBackendPath, adminUrl, isAdminApiRequest } from "./urls";
+
+test.use({ baseURL: adminUrl.href });
 
 test("admin runtime should never call backend API directly from browser", async ({
   page,
 }) => {
-  const adminUrl =
-    process.env.HARDATLAS_E2E_ADMIN_URL ?? "http://127.0.0.1:3001";
   const browserApiRequests: string[] = [];
   page.on("request", (request) => {
     const pathname = new URL(request.url()).pathname;
-    if (pathname.startsWith("/api/")) {
-      browserApiRequests.push(pathname);
+    if (pathname.includes("/api/")) {
+      browserApiRequests.push(request.url());
     }
   });
 
-  await page.goto(adminUrl);
-  await page.waitForLoadState("networkidle");
-
-  const sawDirectApi = browserApiRequests.some((path) =>
-    path.startsWith("/api/v1/"),
-  );
-  expect(sawDirectApi).toBeFalsy();
-
-  const hasProxiedCalls =
-    browserApiRequests.includes("/api/backend/operations/summary") ||
-    browserApiRequests.some((path) => path.startsWith("/api/backend/"));
-  expect(hasProxiedCalls).toBeTruthy();
+  const summaryPath = `${adminBackendPath}api/v1/operations/summary`;
+  await Promise.all([
+    page.waitForResponse((response) => {
+      const { origin, pathname } = new URL(response.url());
+      return (
+        response.ok() &&
+        origin === adminUrl.origin &&
+        pathname.replace(/\/$/, "") === summaryPath
+      );
+    }),
+    page.goto("./"),
+  ]);
+  expect(browserApiRequests.every(isAdminApiRequest)).toBeTruthy();
+  await page.getByRole("link", { name: "条目工作室", exact: true }).click();
+  await expect(page).toHaveURL(new URL("entries/", adminUrl).href);
+  await expect(page.getByRole("heading", { name: "通用条目工作室" })).toBeVisible();
 });

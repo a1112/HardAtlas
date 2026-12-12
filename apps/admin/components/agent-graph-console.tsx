@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { FormEvent, useEffect, useMemo, useState } from "react";
 import { adminFetch } from "../lib/auth-fetch";
 
@@ -306,7 +307,7 @@ export function AgentGraphConsole() {
     <main className="graph-page">
       <header className="graph-header">
         <div>
-          <a href="/">← 返回运行中心</a>
+          <Link href="/">← 返回运行中心</Link>
           <p>GENERATIVE AGENT GRAPH</p>
           <h1>知识维护图控制台</h1>
           <span>声明式 DAG · 节点检查点 · 幂等恢复 · 只生成治理提案</span>
@@ -466,9 +467,9 @@ export function AgentGraphConsole() {
               </span>
             ))}
             {run?.proposalIds.map((proposalId) => (
-              <a href={`/proposals/${proposalId}`} key={proposalId}>
+              <Link href={`/proposals/${proposalId}`} key={proposalId}>
                 打开治理提案 {proposalId} →
-              </a>
+              </Link>
             ))}
           </div>
           <div className="graph-schedules">

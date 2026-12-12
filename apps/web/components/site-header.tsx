@@ -1,29 +1,32 @@
+import Link from "next/link";
 import { getPreferredLocale } from "../lib/locale";
 import { LanguageSelector } from "./language-selector";
 
 export async function SiteHeader() {
-  const adminUrl = process.env.HARDATLAS_ADMIN_URL ?? "http://localhost:3001";
+  const adminUrl =
+    process.env.HARDATLAS_ADMIN_URL ??
+    "http://localhost:3001/apps/hardatlas-admin/";
   const locale = await getPreferredLocale();
   return (
     <header className="site-header">
-      <a className="brand" href="/">
+      <Link className="brand" href="/">
         <span className="brand-mark">A</span>
         <span>ATLAS</span>
-      </a>
+      </Link>
       <nav aria-label="主导航">
-        <a href="/">探索</a>
-        <a href="/categories">分类</a>
-        <a href="/topics">专题</a>
-        <a href="/about">关于</a>
-        <a href="/search?q=">全部条目</a>
-        <a href="/ask">知识问答</a>
-        <a href="/collections">我的收藏</a>
+        <Link href="/">探索</Link>
+        <Link href="/categories">分类</Link>
+        <Link href="/topics">专题</Link>
+        <Link href="/about">关于</Link>
+        <Link href="/search?q=">全部条目</Link>
+        <Link href="/ask">知识问答</Link>
+        <Link href="/collections">我的收藏</Link>
       </nav>
       <div className="header-actions">
         <LanguageSelector initialLocale={locale} />
-        <a className="workspace" href="/collections">
+        <Link className="workspace" href="/collections">
           个人空间
-        </a>
+        </Link>
         <a className="maintenance-link" href={adminUrl}>
           进入工作台
         </a>

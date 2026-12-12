@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { FormEvent, useEffect, useMemo, useState } from "react";
 import { adminFetch } from "../lib/auth-fetch";
 
@@ -258,7 +259,7 @@ export function SchemaMigrationAnalyzer() {
     <main className="migration-analyzer">
       <header>
         <div>
-          <a href="/schema">← 返回 Schema 中心</a>
+          <Link href="/schema">← 返回 Schema 中心</Link>
           <p>SCHEMA IMPACT ANALYSIS</p>
           <h1>Schema 变更与迁移分析</h1>
           <span>先计算影响与可逆性，再允许创建高风险治理提案</span>
@@ -396,7 +397,7 @@ export function SchemaMigrationAnalyzer() {
               <small>
                 冻结 {Object.keys(manifest.frozenRevisionIds).length} 个修订
               </small>
-              <a href={`/proposals/${manifest.proposalId}`}>治理提案 →</a>
+              <Link href={`/proposals/${manifest.proposalId}`}>治理提案 →</Link>
               {manifest.status === "planned" ? (
                 <button
                   disabled={busy}

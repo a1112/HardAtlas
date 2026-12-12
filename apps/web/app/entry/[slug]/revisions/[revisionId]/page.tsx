@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { EntityView } from "../../../../../components/entity-view";
 import { RevisionHistory } from "../../../../../components/revision-history";
@@ -41,11 +42,11 @@ export default async function HistoricalEntryPage({
       <SiteHeader />
       <article className="entry-page">
         <nav className="breadcrumbs" aria-label="面包屑">
-          <a href="/">首页</a>
+          <Link href="/">首页</Link>
           <span>/</span>
-          <a href={`/entry/${encodeURIComponent(entity.ref.slug)}`}>
+          <Link href={`/entry/${encodeURIComponent(entity.ref.slug)}`}>
             {localize(entity.names, locale)}
-          </a>
+          </Link>
           <span>/</span>
           <span>{taxonomy?.pathKeys.join(" / ")}</span>
         </nav>
@@ -56,9 +57,9 @@ export default async function HistoricalEntryPage({
               {entity.revision.dataVersion} · {entity.revision.revisionId}
             </span>
           </div>
-          <a href={`/entry/${encodeURIComponent(entity.ref.slug)}`}>
+          <Link href={`/entry/${encodeURIComponent(entity.ref.slug)}`}>
             返回当前版本 →
-          </a>
+          </Link>
         </aside>
         <EntityView
           entity={entity}

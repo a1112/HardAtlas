@@ -1,8 +1,9 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
-const adminUrl = process.env.HARDATLAS_E2E_ADMIN_URL ?? "http://127.0.0.1:3001";
-const apiUrl = process.env.HARDATLAS_E2E_API_URL ?? "http://127.0.0.1:8000";
+import { adminBackendPath, adminUrl, apiUrl, isAdminApiRequest } from "./urls";
+
+test.use({ baseURL: adminUrl.href });
 
 test("domain pack builder creates attributes and typed relationships without code changes", async ({
   page,
@@ -20,7 +21,7 @@ test("domain pack builder creates attributes and typed relationships without cod
     }
   });
 
-  await page.goto(`${adminUrl}/schema/domain-packs`);
+  await page.goto("schema/domain-packs/");
   await expect(
     page.getByRole("heading", { name: "Domain Pack 构造器" }),
   ).toBeVisible();
@@ -49,7 +50,8 @@ test("domain pack builder creates attributes and typed relationships without cod
   const [savedResponse] = await Promise.all([
     page.waitForResponse(
       (response) =>
-        response.url().endsWith("/api/backend/api/v1/domain-packs") &&
+        new URL(response.url()).pathname.replace(/\/$/, "") ===
+          `${adminBackendPath}api/v1/domain-packs` &&
         response.request().method() === "POST" &&
         response.ok(),
     ),
@@ -149,11 +151,8 @@ test("domain pack builder creates attributes and typed relationships without cod
   const [analysisResponse] = await Promise.all([
     page.waitForResponse(
       (response) =>
-        response
-          .url()
-          .endsWith(
-            `/api/backend/api/v1/domain-packs/${packId}/1.0.0/rollback-analysis`,
-          ) &&
+        new URL(response.url()).pathname.replace(/\/$/, "") ===
+          `${adminBackendPath}api/v1/domain-packs/${packId}/1.0.0/rollback-analysis` &&
         response.request().method() === "GET" &&
         response.ok(),
     ),
@@ -171,11 +170,8 @@ test("domain pack builder creates attributes and typed relationships without cod
   const [rollbackResponse] = await Promise.all([
     page.waitForResponse(
       (response) =>
-        response
-          .url()
-          .endsWith(
-            `/api/backend/api/v1/domain-packs/${packId}/1.0.0/rollback`,
-          ) &&
+        new URL(response.url()).pathname.replace(/\/$/, "") ===
+          `${adminBackendPath}api/v1/domain-packs/${packId}/1.0.0/rollback` &&
         response.request().method() === "POST" &&
         response.ok(),
     ),
@@ -213,13 +209,5 @@ test("domain pack builder creates attributes and typed relationships without cod
         violation.impact === "serious" || violation.impact === "critical",
     ),
   ).toEqual([]);
-  expect(
-    browserApiRequests.every((url) => {
-      const parsed = new URL(url);
-      return (
-        parsed.origin === adminUrl &&
-        parsed.pathname.startsWith("/api/backend/api/v1/")
-      );
-    }),
-  ).toBeTruthy();
+  expect(browserApiRequests.every(isAdminApiRequest)).toBeTruthy();
 });

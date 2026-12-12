@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { FormEvent, useCallback, useEffect, useState } from "react";
 import { adminFetch } from "../lib/auth-fetch";
 
@@ -200,7 +201,7 @@ export function ReleaseWorkbench() {
     <main className="release-workbench-page">
       <header className="release-workbench-header">
         <div>
-          <a href="/">← 返回运行中心</a>
+          <Link href="/">← 返回运行中心</Link>
           <p>ATOMIC KNOWLEDGE RELEASE</p>
           <h1>发布与回滚工作台</h1>
           <span>提案 → 不可变实体修订 → 版本化搜索索引 → 别名切换</span>

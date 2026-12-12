@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { adminFetch } from "../lib/auth-fetch";
 import { AuthSessionControl } from "./auth-session-control";
@@ -369,11 +370,11 @@ export function QualityWorkbench() {
         </div>
         <p className="workspace-label">知识生产系统</p>
         <nav>
-          <a href="/">运行概览</a>
-          <a href="/graphs/knowledge-maintenance">Agent 编排</a>
-          <a href="/reviews">变更提案</a>
-          <a href="/entries">条目工作室</a>
-          <a className="active" href="/quality">
+          <Link href="/">运行概览</Link>
+          <Link href="/graphs/knowledge-maintenance">Agent 编排</Link>
+          <Link href="/reviews">变更提案</Link>
+          <Link href="/entries">条目工作室</Link>
+          <Link className="active" href="/quality">
             质量维护
             {(summary?.openTaskCount ?? 0) +
               (summary?.scheduledTaskCount ?? 0) >
@@ -383,11 +384,11 @@ export function QualityWorkbench() {
                   (summary?.scheduledTaskCount ?? 0)}
               </b>
             )}
-          </a>
-          <a href="/schema">Schema 中心</a>
-          <a href="/sources">来源与许可</a>
-          <a href="/releases">发布与回滚</a>
-          <a href="/audit">审计日志</a>
+          </Link>
+          <Link href="/schema">Schema 中心</Link>
+          <Link href="/sources">来源与许可</Link>
+          <Link href="/releases">发布与回滚</Link>
+          <Link href="/audit">审计日志</Link>
         </nav>
         <div className="environment">
           <i /> 声明式规则 · 任务持久化
@@ -403,9 +404,9 @@ export function QualityWorkbench() {
           </div>
           <div className="header-actions">
             <AuthSessionControl />
-            <a className="secondary-link" href="/schema/domain-packs">
+            <Link className="secondary-link" href="/schema/domain-packs">
               管理质量档案
-            </a>
+            </Link>
             <button disabled={busy} onClick={() => void scan()} type="button">
               {busy ? "扫描中…" : "运行全库质量扫描"}
             </button>

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { SiteHeader } from "../../components/site-header";
 import { localize } from "../../lib/catalog";
 import { getBuildInfo, getSpaces, getTaxonomyNodes, searchDiscovery } from "../../lib/data-source";
@@ -79,15 +80,15 @@ export default async function TopicsPage() {
             </div>
             <div>
               <strong>进入入口</strong>
-              <a href={`/categories?space=${encodeURIComponent(item.space.id)}`}>
+              <Link href={`/categories?space=${encodeURIComponent(item.space.id)}`}>
                 浏览 {localize(item.space.name, locale)} 全景 →
-              </a>
+              </Link>
             </div>
             {item.featuredEntries.length ? (
               <ul>
                 {item.featuredEntries.map((entry) => (
                   <li key={entry.id}>
-                    <a href={`/entry/${entry.slug}`}>{entry.name}</a>
+                    <Link href={`/entry/${entry.slug}`}>{entry.name}</Link>
                   </li>
                 ))}
               </ul>
@@ -104,9 +105,9 @@ export default async function TopicsPage() {
         <p>
           本页展示了“由发布数据驱动的专题导航”。样例条目：
           {featured.map((entry) => (
-            <a href={`/entry/${entry.slug}`} key={entry.id}>
+            <Link href={`/entry/${entry.slug}`} key={entry.id}>
               {entry.name}
-            </a>
+            </Link>
           ))}
         </p>
       </section>

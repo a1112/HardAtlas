@@ -1,8 +1,9 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
-const adminUrl = process.env.HARDATLAS_E2E_ADMIN_URL ?? "http://127.0.0.1:3001";
-const apiUrl = process.env.HARDATLAS_E2E_API_URL ?? "http://127.0.0.1:8000";
+import { adminUrl, apiUrl, isAdminApiRequest } from "./urls";
+
+test.use({ baseURL: adminUrl.href });
 
 test("existing entry revision stays a governed proposal and never publishes from the editor", async ({
   page,
@@ -22,7 +23,7 @@ test("existing entry revision stays a governed proposal and never publishes from
     }
   });
 
-  await page.goto(`${adminUrl}/entries`);
+  await page.goto("entries/");
   await expect(
     page.getByRole("heading", { name: "通用条目工作室" }),
   ).toBeVisible();
@@ -86,7 +87,14 @@ test("existing entry revision stays a governed proposal and never publishes from
   const proposalLink = page.getByRole("link", { name: /审核提案/ });
   await expect(proposalLink).toBeVisible();
   await proposalLink.click();
-  await expect(page).toHaveURL(/\/proposals\/proposal-revise-ginkgo-/);
+  const proposalPath = new URL(
+    "proposals/proposal-revise-ginkgo-",
+    adminUrl,
+  ).pathname;
+  await expect(page).toHaveURL(
+    (url) =>
+      url.origin === adminUrl.origin && url.pathname.startsWith(proposalPath),
+  );
   await expect(
     page.getByText("human-review").or(page.getByText("proposed")),
   ).toBeVisible();
@@ -102,7 +110,7 @@ test("existing entry revision stays a governed proposal and never publishes from
   expect(after.description[0]?.value).toBe(before.description[0]?.value);
   expect(after.relationships).toEqual(before.relationships);
 
-  await page.goto(`${adminUrl}/entries`);
+  await page.goto("entries/");
   await expect(page.getByText("条目、Schema 与分类注册表已同步")).toBeVisible();
   const results = await new AxeBuilder({ page })
     .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
@@ -118,13 +126,5 @@ test("existing entry revision stays a governed proposal and never publishes from
   expect(serious).toEqual([]);
 
   expect(browserApiRequests.length).toBeGreaterThan(0);
-  expect(
-    browserApiRequests.every((url) => {
-      const parsed = new URL(url);
-      return (
-        parsed.origin === adminUrl &&
-        parsed.pathname.startsWith("/api/backend/api/v1/")
-      );
-    }),
-  ).toBeTruthy();
+  expect(browserApiRequests.every(isAdminApiRequest)).toBeTruthy();
 });

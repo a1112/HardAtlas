@@ -1,10 +1,13 @@
 "use client";
 
+import Link from "next/link";
 import type {
   SavedCollection,
   SavedCollectionItem,
 } from "@hardatlas/contracts";
 import { FormEvent, useEffect, useState } from "react";
+
+const collectionsPath = "/apps/hardatlas/api/backend/api/v1/collections";
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
   const response = await fetch(path, {
@@ -33,9 +36,7 @@ export function CollectionWorkspace() {
   const [notice, setNotice] = useState("正在连接个人空间…");
 
   async function loadCollections(preferredId?: string) {
-    const result = await request<SavedCollection[]>(
-      "/apps/hardatlas/api/backend/api/v1/collections",
-    );
+    const result = await request<SavedCollection[]>(collectionsPath);
     setCollections(result);
     const target =
       preferredId && result.some((item) => item.id === preferredId)
@@ -44,7 +45,7 @@ export function CollectionWorkspace() {
     setSelectedId(target);
     if (target) {
       const savedItems = await request<SavedCollectionItem[]>(
-        `/api/backend/api/v1/collections/${encodeURIComponent(target)}/items`,
+        `${collectionsPath}/${encodeURIComponent(target)}/items`,
       );
       setItems(savedItems);
     } else {
@@ -74,7 +75,7 @@ export function CollectionWorkspace() {
     setNotice("正在读取收藏…");
     try {
       const result = await request<SavedCollectionItem[]>(
-        `/api/backend/api/v1/collections/${encodeURIComponent(collectionId)}/items`,
+        `${collectionsPath}/${encodeURIComponent(collectionId)}/items`,
       );
       setItems(result);
       setNotice("收藏已同步");
@@ -87,13 +88,10 @@ export function CollectionWorkspace() {
     event.preventDefault();
     if (!name.trim()) return;
     try {
-      const created = await request<SavedCollection>(
-        "/apps/hardatlas/api/backend/api/v1/collections",
-        {
-          method: "POST",
-          body: JSON.stringify({ name: name.trim(), description: "" }),
-        },
-      );
+      const created = await request<SavedCollection>(collectionsPath, {
+        method: "POST",
+        body: JSON.stringify({ name: name.trim(), description: "" }),
+      });
       setName("");
       await loadCollections(created.id);
     } catch (error) {
@@ -103,7 +101,7 @@ export function CollectionWorkspace() {
 
   async function removeItem(item: SavedCollectionItem) {
     await request<{ removed: boolean }>(
-      `/api/backend/api/v1/collections/${encodeURIComponent(
+      `${collectionsPath}/${encodeURIComponent(
         item.collectionId,
       )}/items/${encodeURIComponent(item.entityId)}`,
       { method: "DELETE" },
@@ -113,7 +111,7 @@ export function CollectionWorkspace() {
 
   async function removeCollection(collectionId: string) {
     await request<{ removed: boolean }>(
-      `/api/backend/api/v1/collections/${encodeURIComponent(collectionId)}`,
+      `${collectionsPath}/${encodeURIComponent(collectionId)}`,
       { method: "DELETE" },
     );
     await loadCollections();
@@ -185,13 +183,13 @@ export function CollectionWorkspace() {
               <article key={item.entityId}>
                 <span>{item.entityRef.typeId}</span>
                 <h3>
-                  <a
+                  <Link
                     href={`/entry/${encodeURIComponent(
                       item.entityRef.slug,
                     )}/revisions/${encodeURIComponent(item.entityRevisionId)}`}
                   >
                     {item.entityRef.canonicalName}
-                  </a>
+                  </Link>
                 </h3>
                 <dl>
                   <div>
@@ -217,7 +215,7 @@ export function CollectionWorkspace() {
           <div className="collection-empty">
             <strong>还没有保存的条目</strong>
             <span>浏览百科条目并选择“收藏条目”，所选修订会固定在这里。</span>
-            <a href="/search?q=">浏览全部条目</a>
+            <Link href="/search?q=">浏览全部条目</Link>
           </div>
         )}
       </section>

@@ -1,8 +1,9 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
-const adminUrl = process.env.HARDATLAS_E2E_ADMIN_URL ?? "http://127.0.0.1:3001";
-const apiUrl = process.env.HARDATLAS_E2E_API_URL ?? "http://127.0.0.1:8000";
+import { adminUrl, apiUrl, isAdminApiRequest } from "./urls";
+
+test.use({ baseURL: adminUrl.href });
 
 test("conflict-aware queue merges path choices before approving the governed result", async ({
   page,
@@ -84,7 +85,7 @@ test("conflict-aware queue merges path choices before approving the governed res
       releaseBrowserApiRequests.push(browserRequest.url());
     }
   });
-  await page.goto(`${adminUrl}/releases`);
+  await page.goto("releases/");
   await expect(
     page.getByRole("heading", { name: "发布与回滚工作台" }),
   ).toBeVisible();
@@ -98,7 +99,8 @@ test("conflict-aware queue merges path choices before approving the governed res
         response
           .url()
           .includes(`/api/backend/api/v1/releases/${createReleaseId}/verify`) &&
-        response.request().method() === "POST",
+        response.request().method() === "POST" &&
+        response.ok(),
     ),
     releaseCard.getByRole("button", { name: "立即验证" }).click(),
   ]);
@@ -106,11 +108,7 @@ test("conflict-aware queue merges path choices before approving the governed res
   await expect(releaseCard.locator("[data-verification=passed]")).toBeVisible();
   await expect(releaseCard.getByText("search-discoverability")).toBeVisible();
   await expect(page.getByText("发布后完整性验证已通过")).toBeVisible();
-  expect(
-    releaseBrowserApiRequests.every((url) =>
-      url.startsWith(`${adminUrl}/api/`),
-    ),
-  ).toBeTruthy();
+  expect(releaseBrowserApiRequests.every(isAdminApiRequest)).toBeTruthy();
   const releaseAccessibility = await new AxeBuilder({ page })
     .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
     .analyze();
@@ -180,7 +178,7 @@ test("conflict-aware queue merges path choices before approving the governed res
       browserApiRequests.push(browserRequest.url());
     }
   });
-  await page.goto(`${adminUrl}/reviews`);
+  await page.goto("reviews/");
   await expect(
     page.getByRole("heading", { name: "提案审核队列" }),
   ).toBeVisible();
@@ -225,8 +223,9 @@ test("conflict-aware queue merges path choices before approving the governed res
     page.waitForResponse(
       (response) =>
         response.url().includes("/api/v1/proposals/conflicts/") &&
-        response.url().endsWith("/merge") &&
-        response.request().method() === "POST",
+        /\/merge\/?$/.test(new URL(response.url()).pathname) &&
+        response.request().method() === "POST" &&
+        response.ok(),
     ),
     page.getByRole("button", { name: "创建受治理合并提案" }).click(),
   ]);
@@ -283,13 +282,5 @@ test("conflict-aware queue merges path choices before approving the governed res
         violation.impact === "serious" || violation.impact === "critical",
     ),
   ).toEqual([]);
-  expect(
-    browserApiRequests.every((url) => {
-      const parsed = new URL(url);
-      return (
-        parsed.origin === adminUrl &&
-        parsed.pathname.startsWith("/api/backend/api/v1/")
-      );
-    }),
-  ).toBeTruthy();
+  expect(browserApiRequests.every(isAdminApiRequest)).toBeTruthy();
 });

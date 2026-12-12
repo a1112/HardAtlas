@@ -1,8 +1,5 @@
 import { defineConfig, devices } from "@playwright/test";
-
-const webUrl = process.env.HARDATLAS_E2E_WEB_URL ?? "http://127.0.0.1:3000";
-const adminUrl = process.env.HARDATLAS_E2E_ADMIN_URL ?? "http://127.0.0.1:3001";
-const apiUrl = process.env.HARDATLAS_E2E_API_URL ?? "http://127.0.0.1:8000";
+import { adminUrl, apiUrl, webUrl } from "./tests/e2e/urls";
 
 export default defineConfig({
   testDir: "./tests/e2e",
@@ -15,7 +12,7 @@ export default defineConfig({
     ["html", { open: "never", outputFolder: "./output/playwright/report" }],
   ],
   use: {
-    baseURL: webUrl,
+    baseURL: webUrl.href,
     screenshot: "only-on-failure",
     trace: "retain-on-failure",
     video: "off",
@@ -48,12 +45,13 @@ export default defineConfig({
       command: "pnpm --filter @hardatlas/web dev --hostname 127.0.0.1",
       env: {
         HARDATLAS_API_URL: apiUrl,
+        HARDATLAS_ADMIN_URL: adminUrl.href,
         HARDATLAS_ALLOW_FIXTURE_FALLBACK: "false",
-        NEXT_PUBLIC_HARDATLAS_WEB_URL: webUrl,
+        NEXT_PUBLIC_HARDATLAS_WEB_URL: webUrl.href,
       },
       reuseExistingServer: !process.env.CI,
       timeout: 120_000,
-      url: webUrl,
+      url: webUrl.href,
     },
     {
       command: "pnpm --filter @hardatlas/admin dev --hostname 127.0.0.1",
@@ -63,7 +61,7 @@ export default defineConfig({
       },
       reuseExistingServer: !process.env.CI,
       timeout: 120_000,
-      url: adminUrl,
+      url: adminUrl.href,
     },
   ],
 });

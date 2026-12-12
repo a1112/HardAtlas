@@ -7,6 +7,8 @@ import type {
 } from "@hardatlas/contracts";
 import { useEffect, useState } from "react";
 
+const collectionsPath = "/apps/hardatlas/api/backend/api/v1/collections";
+
 interface Props {
   entityRef: EntityRef;
   dataVersion: string;
@@ -54,7 +56,7 @@ export function SaveToCollection({
         );
         if (!session.authenticated || !active) return;
         const result = await jsonRequest<SavedCollection[]>(
-          "/apps/hardatlas/api/backend/api/v1/collections",
+          collectionsPath,
         );
         if (!active) return;
         setCollections(result);
@@ -62,7 +64,7 @@ export function SaveToCollection({
         if (!first) return;
         setSelectedId(first.id);
         const items = await jsonRequest<SavedCollectionItem[]>(
-          `/api/backend/api/v1/collections/${encodeURIComponent(first.id)}/items`,
+          `${collectionsPath}/${encodeURIComponent(first.id)}/items`,
         );
         if (active) {
           setSaved(
@@ -90,7 +92,7 @@ export function SaveToCollection({
         "/apps/hardatlas/api/auth/session",
       );
       if (!session.authenticated) {
-        window.location.href = `/api/auth/login?returnTo=${encodeURIComponent(
+        window.location.href = `/apps/hardatlas/api/auth/login?returnTo=${encodeURIComponent(
           window.location.pathname,
         )}`;
         return;
@@ -98,7 +100,7 @@ export function SaveToCollection({
       let collectionId = selectedId;
       if (!collectionId) {
         const created = await jsonRequest<SavedCollection>(
-          "/apps/hardatlas/api/backend/api/v1/collections",
+          collectionsPath,
           {
             method: "POST",
             body: JSON.stringify({
@@ -112,7 +114,7 @@ export function SaveToCollection({
         setSelectedId(created.id);
       }
       await jsonRequest<SavedCollectionItem>(
-        `/api/backend/api/v1/collections/${encodeURIComponent(collectionId)}/items`,
+        `${collectionsPath}/${encodeURIComponent(collectionId)}/items`,
         {
           method: "POST",
           body: JSON.stringify({

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { EntityView } from "../../../components/entity-view";
 import { SaveToCollection } from "../../../components/save-to-collection";
@@ -40,9 +41,9 @@ export default async function EntryPage({
       <SiteHeader />
       <article className="entry-page">
         <nav className="breadcrumbs" aria-label="面包屑">
-          <a href="/">首页</a>
+          <Link href="/">首页</Link>
           <span>/</span>
-          <a href="/categories">分类</a>
+          <Link href="/categories">分类</Link>
           <span>/</span>
           <span>{taxonomy?.pathKeys.join(" / ")}</span>
         </nav>

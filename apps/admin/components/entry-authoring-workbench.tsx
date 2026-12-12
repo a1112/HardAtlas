@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { FormEvent, useCallback, useEffect, useMemo, useState } from "react";
 import { adminFetch } from "../lib/auth-fetch";
 
@@ -670,7 +671,7 @@ export function EntryAuthoringWorkbench() {
     <main className="entry-authoring-page">
       <header className="entry-authoring-header">
         <div>
-          <a href="/">← 返回运行中心</a>
+          <Link href="/">← 返回运行中心</Link>
           <p>SCHEMA-DRIVEN EDITORIAL WORKBENCH</p>
           <h1>通用条目工作室</h1>
           <span>人工与 Agent 共用同一草稿、证据、提案和不可变修订链路</span>
@@ -684,7 +685,7 @@ export function EntryAuthoringWorkbench() {
             </code>
           ) : null}
           {proposalId ? (
-            <a href={`/proposals/${proposalId}`}>审核提案 {proposalId} →</a>
+            <Link href={`/proposals/${proposalId}`}>审核提案 {proposalId} →</Link>
           ) : null}
         </div>
       </header>

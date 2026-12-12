@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { FormEvent, useEffect, useMemo, useState } from "react";
 import { adminFetch } from "../lib/auth-fetch";
 
@@ -260,15 +261,15 @@ export function SchemaAuthoringStudio() {
     <main className="schema-studio">
       <header className="schema-studio-header">
         <div>
-          <a href="/">← 返回运行中心</a>
+          <Link href="/">← 返回运行中心</Link>
           <p>DYNAMIC KNOWLEDGE AUTHORING</p>
           <h1>Schema 与条目工作室</h1>
           <span>类型定义自动生成字段、校验规则和公开页面结构</span>
         </div>
         <div className="schema-header-actions">
           <small>{notice}</small>
-          <a href="/schema/domain-packs">Domain Pack 构造器 →</a>
-          <a href="/schema/migrations">Schema 影响分析 →</a>
+          <Link href="/schema/domain-packs">Domain Pack 构造器 →</Link>
+          <Link href="/schema/migrations">Schema 影响分析 →</Link>
         </div>
       </header>
 

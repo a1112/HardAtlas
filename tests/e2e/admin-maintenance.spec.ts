@@ -1,7 +1,9 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
-const adminUrl = process.env.HARDATLAS_E2E_ADMIN_URL ?? "http://127.0.0.1:3001";
+import { adminUrl, isAdminApiRequest } from "./urls";
+
+test.use({ baseURL: adminUrl.href });
 
 test("source maintenance stays behind the Admin BFF and exposes its durable pipeline", async ({
   page,
@@ -15,7 +17,7 @@ test("source maintenance stays behind the Admin BFF and exposes its durable pipe
   const suffix = `${Date.now()}-${testInfo.workerIndex}`;
   const sourceId = `source-e2e-${suffix}`;
 
-  await page.goto(`${adminUrl}/sources`);
+  await page.goto("sources/");
   await expect(
     page.getByRole("heading", { name: "来源与许可中心" }),
   ).toBeVisible();
@@ -64,13 +66,5 @@ test("source maintenance stays behind the Admin BFF and exposes its durable pipe
   expect(serious).toEqual([]);
 
   expect(browserApiRequests.length).toBeGreaterThan(0);
-  expect(
-    browserApiRequests.every((url) => {
-      const parsed = new URL(url);
-      return (
-        parsed.origin === adminUrl &&
-        parsed.pathname.startsWith("/api/backend/api/v1/")
-      );
-    }),
-  ).toBeTruthy();
+  expect(browserApiRequests.every(isAdminApiRequest)).toBeTruthy();
 });

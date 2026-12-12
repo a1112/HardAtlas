@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { FormEvent, useCallback, useEffect, useState } from "react";
 import { adminFetch } from "../lib/auth-fetch";
 
@@ -354,7 +355,7 @@ export function SourceRegistry() {
     <main className="source-registry-page">
       <header className="source-registry-header">
         <div>
-          <a href="/">← 返回运行中心</a>
+          <Link href="/">← 返回运行中心</Link>
           <p>GOVERNED SOURCE ACQUISITION</p>
           <h1>来源与许可中心</h1>
           <span>许可、robots、域名、媒体类型和快照哈希共同约束 Agent 采集</span>
